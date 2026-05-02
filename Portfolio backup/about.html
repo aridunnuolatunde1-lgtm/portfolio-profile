@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Aridunnu | Software Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Professional About Page Enhancements */
+        .about-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding: 3rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .about-hero {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        .about-hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .about-hero-text .tagline {
+            font-size: 1.3rem;
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-hero-image {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .about-hero-image .profile-frame {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            padding: 4px;
+            position: relative;
+        }
+        
+        .about-hero-image .profile-frame-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-header .subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .skill-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+        
+        .skill-card .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .skill-card .skill-name {
+            font-weight: 600;
+            color: var(--heading-color);
+        }
+        
+        .skill-category {
+            margin-bottom: 2rem;
+        }
+        
+        .skill-category h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .goal-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .goal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        }
+        
+        .goal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .goal-card .goal-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: rgba(59, 130, 246, 0.2);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+        
+        .goal-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            transform: translateX(-5px);
+        }
+        
+        .timeline-item h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-item .date {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-card .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        
+        .stat-card .stat-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .cta-section h2 {
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-outline {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 5px;
+            border: 2px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+        
+.btn-outline:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        /* Game Section */
+        .game-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        
+        .game-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        
+        @media (max-width: 768px) {
+            .game-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .game-area {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+        }
+        
+        #gameCanvas {
+            background: #000;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 300px;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .game-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .game-stat {
+            text-align: center;
+        }
+        
+        .game-stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        
+        .game-stat-label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+        
+        .game-instructions {
+            text-align: left;
+            padding: 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-color);
+        }
+        
+        .game-instructions h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .game-instructions p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .dino-game-area {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 2px solid var(--border-color);
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        #dino {
+            position: absolute;
+            bottom: 20px;
+            left: 50px;
+            font-size: 40px;
+            transition: transform 0.1s;
+        }
+        
+        #dino.jump {
+            animation: jump 0.5s ease-in-out;
+        }
+        
+        @keyframes jump {
+            0%, 100% { bottom: 20px; }
+            50% { bottom: 100px; }
+        }
+        
+        .cactus {
+            position: absolute;
+            bottom: 20px;
+            font-size: 30px;
+            animation: moveCactus 2s linear infinite;
+        }
+        
+        @keyframes moveCactus {
+            from { right: -30px; }
+            to { right: 350px; }
+        }
+        
+        .game-over-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+        
+        .game-over-overlay h3 {
+            color: #ef4444;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <main>
+<!-- Hero Section -->
+        <section class="intro">
+            <div class="about-hero">
+                <div class="about-hero-text">
+                    <h1>About Me</h1>
+                    <p class="tagline">Building elegant solutions to complex problems</p>
+                    <p>
+                        I'm Aridunnu, a 13-year-old software developer with a passion for building 
+                        efficient and elegant solutions. I started my coding journey at a young age, 
+                        driven by curiosity and the desire to understand how things work behind the screen.
+                    </p>
+                    <p>
+                        Most people see code as a set of instructions; I see it as a tool for solving 
+                        human problems. I specialize in the "messy" parts of development—optimizing 
+                        slow systems and building intuitive interfaces from scratch.
+                    </p>
+                </div>
+                <div class="about-hero-image">
+                    <div class="profile-frame">
+                        <div class="profile-frame-inner">👨‍💻</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Section - Play While You Wait -->
+        <section class="about">
+            <div class="section-header">
+                <h2>🎮 Play While You Wait</h2>
+                <p class="subtitle">Take a break and play some quick games</p>
+            </div>
+            
+            <div class="game-container">
+                <!-- Snake Game -->
+                <div class="game-section">
+                    <h3>🐍 Snake Game</h3>
+                    <div class="game-stats">
+                        <div class="game-stat">
+                            <div class="game-stat-value" id="snakeScore">0</div>
+                            <div class="game-stat-label">Score</div>
+                        </div>
+                        <div class="game-stat">
+                            <div class="game-stat-value" id="snakeHighScore">0</div>
+                            <div class="game-stat-label">High Score</div>
+                        </div>
+                    </div>
+                    <div class="game-area">
+                        <canvas id="gameCanvas" width="280" height="280"></canvas>
+                    </div>
+                    <div class="game-controls">
+                        <button class="btn" onclick="startGame()" id="startBtn">Start Game</button>
+                        <div class="game-instructions">
+                            <h4>How to Play:</h4>
+                            <p>Use arrow keys to move. Eat the red food to grow and score points. Don't hit the walls or your tail!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dino Jump Game -->
+                <div class="game-section">
+                    <h3>🦕 Dino Jump</h3>
+                    <div class="game-stats">
+                        <div class="game-stat">
+                            <div class="game-stat-value" id="dinoScore">0</div>
+                            <div class="game-stat-label">Score</div>
+                        </div>
+                        <div class="game-stat">
+                            <div class="game-stat-value" id="dinoHighScore">0</div>
+                            <div class="game-stat-label">High Score</div>
+                        </div>
+                    </div>
+                    <div class="dino-game-area" id="dinoGameArea">
+                        <div id="dino">🦕</div>
+                        <div class="cactus" id="cactus">🌵</div>
+                        <div class="game-over-overlay" id="dinoGameOver" style="display: none;">
+                            <h3>Game Over!</h3>
+                            <button class="btn" onclick="resetDinoGame()">Play Again</button>
+                        </div>
+                    </div>
+                    <div class="game-controls">
+                        <button class="btn" onclick="startDinoGame()" id="dinoStartBtn">Start Game</button>
+                        <div class="game-instructions">
+                            <h4>How to Play:</h4>
+                            <p>Press SPACE or click to jump over the obstacles. Survive as long as you can!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="about">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">13</div>
+                    <div class="stat-label">Years Old</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Languages</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1+</div>
+                    <div class="stat-label">Years Exp</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="about">
+            <div class="section-header">
+                <h2>Skills & Technologies</h2>
+                <p class="subtitle">Tools and technologies I work with</p>
+            </div>
+            
+            <div class="skill-category">
+                <h3>Programming Languages</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">🐍</div>
+                        <div class="skill-name">Python</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">📜</div>
+                        <div class="skill-name">JavaScript</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">☕</div>
+                        <div class="skill-name">Java</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skill-category">
+                <h3>Web Technologies</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">🌐</div>
+                        <div class="skill-name">HTML/CSS</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🎨</div>
+                        <div class="skill-name">React</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">⚡</div>
+                        <div class="skill-name">Node.js</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skill-category">
+                <h3>Frameworks & Tools</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">🎀</div>
+                        <div class="skill-name">Django</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🧪</div>
+                        <div class="skill-name">Flask</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">📂</div>
+                        <div class="skill-name">Git</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🗄️</div>
+                        <div class="skill-name">SQL</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey Section -->
+        <section class="about">
+            <div class="section-header">
+                <h2>My Journey</h2>
+                <p class="subtitle">How it all started</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>The Beginning</h4>
+                    <p class="date">2023</p>
+                    <p>Started learning to code at a young age, fascinated by how applications work</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>First Projects</h4>
+                    <p class="date">2024</p>
+                    <p>Built my first web applications and games using Python and JavaScript</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Full-Stack Development</h3>
+                    <p class="date">2025</p>
+                    <p>Expanded into backend development with Django and Flask, building complete applications</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- What I Do Section -->
+        <section class="about">
+            <h2>What I Do</h2>
+            <ul class="features-list">
+                <li>Full-stack web development</li>
+                <li>Building responsive user interfaces</li>
+                <li>Backend API development</li>
+                <li>Database design and optimization</li>
+                <li>Creating interactive web experiences</li>
+            </ul>
+        </section>
+
+        <!-- Goals Section -->
+        <section class="about">
+            <div class="section-header">
+                <h2>My Goals</h2>
+                <p class="subtitle">What drives me forward</p>
+            </div>
+            
+            <div class="goals-grid">
+                <div class="goal-card">
+                    <span class="goal-number">01</span>
+                    <h3>Continuous Learning</h3>
+                    <p>
+                        Technology evolves rapidly, and I'm committed to staying updated 
+                        with the latest frameworks and best practices in software development.
+                    </p>
+                </div>
+                <div class="goal-card">
+                    <span class="goal-number">02</span>
+                    <h3>Building Impactful Projects</h3>
+                    <p>
+                        I want to create applications that solve real-world problems and make 
+                        a positive difference in people's daily lives.
+                    </p>
+                </div>
+                <div class="goal-card">
+                    <span class="goal-number">03</span>
+                    <h3>Excellence in Development</h3>
+                    <p>
+                        Working to become one of the best developers in the world through dedication, 
+                        practice and constantly pushing my boundaries.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="interactive-section">
+            <div class="cta-section">
+                <h2>Let's Work Together</h2>
+                <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.</p>
+                <div class="cta-buttons">
+                    <a href="mailto:example@email.com" class="btn">Get In Touch</a>
+                    <a href="index.html" class="btn-outline">View Projects</a>
+                </div>
+                <p style="margin-top: 2rem; color: #94a3b8;">Phone: +44 7586 061095</p>
+            </div>
+        </section>
+    </main>
+
+<script src="script.js"></script>
+    
+    <!-- Game Scripts -->
+    <script>
+        // ===== SNAKE GAME =====
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let snake = [{x: 140, y: 140}];
+        let food = {x: 0, y: 0};
+        let direction = {x: 0, y: 0};
+        let score = 0;
+        let highScore = localStorage.getItem('snakeHighScore') || 0;
+        let gameInterval;
+        let gameRunning = false;
+        
+        document.getElementById('snakeHighScore').textContent = highScore;
+        
+        function spawnFood() {
+            food.x = Math.floor(Math.random() * 14) * 20;
+            food.y = Math.floor(Math.random() * 14) * 20;
+        }
+        
+        function draw() {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#3b82f6';
+            snake.forEach((segment, index) => {
+                ctx.fillRect(segment.x, segment.y, 18, 18);
+            });
+            
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(food.x, food.y, 18, 18);
+        }
+        
+        function update() {
+            if (direction.x === 0 && direction.y === 0) return;
+            
+            const head = {x: snake[0].x + direction.x, y: snake[0].y + direction.y};
+            
+            if (head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.height) {
+                gameOver();
+                return;
+            }
+            
+            for (let segment of snake) {
+                if (head.x === segment.x && head.y === segment.y) {
+                    gameOver();
+                    return;
+                }
+            }
+            
+            snake.unshift(head);
+            
+            if (head.x === food.x && head.y === food.y) {
+                score += 10;
+                document.getElementById('snakeScore').textContent = score;
+                spawnFood();
+            } else {
+                snake.pop();
+            }
+            
+            draw();
+        }
+        
+        function gameOver() {
+            clearInterval(gameInterval);
+            gameRunning = false;
+            document.getElementById('startBtn').textContent = 'Start Game';
+            
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('snakeHighScore', highScore);
+                document.getElementById('snakeHighScore').textContent = highScore;
+            }
+            
+            alert('Game Over! Score: ' + score);
+        }
+        
+        function startGame() {
+            if (gameRunning) {
+                clearInterval(gameInterval);
+                gameRunning = false;
+                document.getElementById('startBtn').textContent = 'Start Game';
+                return;
+            }
+            
+            snake = [{x: 140, y: 140}];
+            direction = {x: 20, y: 0};
+            score = 0;
+            document.getElementById('snakeScore').textContent = 0;
+            spawnFood();
+            draw();
+            gameRunning = true;
+            document.getElementById('startBtn').textContent = 'Pause';
+            gameInterval = setInterval(update, 100);
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (!gameRunning) return;
+            
+            switch(e.key) {
+                case 'ArrowUp':
+                    if (direction.y !== 20) direction = {x: 0, y: -20};
+                    break;
+                case 'ArrowDown':
+                    if (direction.y !== -20) direction = {x: 0, y: 20};
+                    break;
+                case 'ArrowLeft':
+                    if (direction.x !== 20) direction = {x: -20, y: 0};
+                    break;
+                case 'ArrowRight':
+                    if (direction.x !== -20) direction = {x: 20, y: 0};
+                    break;
+            }
+        });
+        
+        // ===== DINO JUMP GAME =====
+        let dinoRunning = false;
+        let dinoScore = 0;
+        let dinoHighScore = localStorage.getItem('dinoHighScore') || 0;
+        let dinoInterval;
+        let cactusClicked = false;
+        
+        document.getElementById('dinoHighScore').textContent = dinoHighScore;
+        
+        function jumpDino() {
+            if (!dinoRunning) return;
+            const dino = document.getElementById('dino');
+            dino.classList.add('jump');
+            setTimeout(() => dino.classList.remove('jump'), 500);
+        }
+        
+        function startDinoGame() {
+            if (dinoRunning) {
+                dinoRunning = false;
+                clearInterval(dinoInterval);
+                document.getElementById('dinoStartBtn').textContent = 'Start Game';
+                return;
+            }
+            
+            dinoRunning = true;
+            dinoScore = 0;
+            document.getElementById('dinoScore').textContent = 0;
+            document.getElementById('dinoGameOver').style.display = 'none';
+            document.getElementById('cactus').style.animation = 'moveCactus 2s linear infinite';
+            document.getElementById('dinoStartBtn').textContent = 'Pause';
+            
+            dinoInterval = setInterval(() => {
+                dinoScore++;
+                document.getElementById('dinoScore').textContent = dinoScore;
+                
+                const dino = document.getElementById('dino');
+                const cactus = document.getElementById('cactus');
+                const dinoRect = dino.getBoundingClientRect();
+                const cactusRect = cactus.getBoundingClientRect();
+                
+                if (dinoRect.right > cactusRect.left + 10 && dinoRect.left < cactusRect.right - 10 && dinoRect.bottom > cactusRect.top + 20) {
+                    dinoGameOver();
+                }
+            }, 100);
+        }
+        
+        function dinoGameOver() {
+            dinoRunning = false;
+            clearInterval(dinoInterval);
+            document.getElementById('cactus').style.animation = 'none';
+            document.getElementById('dinoGameOver').style.display = 'flex';
+            document.getElementById('dinoStartBtn').textContent = 'Start Game';
+            
+            if (dinoScore > dinoHighScore) {
+                dinoHighScore = dinoScore;
+                localStorage.setItem('dinoHighScore', dinoHighScore);
+                document.getElementById('dinoHighScore').textContent = dinoHighScore;
+            }
+        }
+        
+        function resetDinoGame() {
+            document.getElementById('dinoGameOver').style.display = 'none';
+            startDinoGame();
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                jumpDino();
+                if (!dinoRunning && document.getElementById('dinoGameOver').style.display === 'none') {
+                    startDinoGame();
+                }
+            }
+        });
+        
+        document.getElementById('dinoGameArea').addEventListener('click', () => {
+            jumpDino();
+        });
+        
+        // Initial draw
+        spawnFood();
+        draw();
+    </script>
+</body>
+</html>

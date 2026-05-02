@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction AI Helper</title>
+    <style>
+        /* Reset and base styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark { background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); color: #ecf0f1; }
+
+        /* Header */
+        header {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .dark h1 { color: #fff; }
+
+        /* Dark mode toggle */
+        #darkToggle { 
+            position: absolute; top: 1rem; right: 2rem; 
+            background: none; border: 2px solid; padding: 0.5rem; cursor: pointer; 
+            font-size: 1.2rem; border-radius: 50%; 
+        }
+
+        /* Main container */
+        main { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; display: grid; grid-template-columns: 250px 1fr; gap: 2rem; }
+        @media (max-width: 768px) { main { grid-template-columns: 1fr; } }
+
+        /* Sidebar nav */
+        nav {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            height: fit-content;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        nav ul { list-style: none; }
+        #voice-btn { font-size: 1.5rem; }
+        nav li { margin-bottom: 1rem; }
+        nav button {
+            width: 100%; padding: 1rem; background: rgba(255,255,255,0.2); 
+            border: none; border-radius: 10px; cursor: pointer; font-size: 1rem;
+            transition: all 0.3s; color: inherit;
+        }
+        nav button:hover, nav button.active { background: rgba(255,255,255,0.4); transform: translateX(5px); }
+        .dark nav button { color: #333; }
+        .dark nav button:hover, .dark nav button.active { background: rgba(0,0,0,0.3); color: #fff; }
+
+        /* Content area */
+        .content { background: rgba(255,255,255,0.9); padding: 2rem; border-radius: 20px; min-height: 60vh; }
+        .dark .content { background: rgba(0,0,0,0.3); }
+        .section { display: none; }
+        .section.active { display: block; }
+        h2 { margin-bottom: 1.5rem; color: #2c3e50; }
+        .dark h2 { color: #ecf0f1; }
+
+        /* Form styles */
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+        input, select, textarea { 
+            width: 100%; padding: 0.75rem; border: 2px solid #ddd; border-radius: 8px; 
+            font-size: 1rem; transition: border 0.3s;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #667eea; }
+        button { 
+            background: #667eea; color: white; padding: 0.75rem 1.5rem; border: none; 
+            border-radius: 8px; cursor: pointer; font-size: 1rem; transition: background 0.3s;
+        }
+        button:hover { background: #5a67d8; }
+        .results { margin-top: 1rem; padding: 1rem; background: #f8f9ff; border-radius: 8px; border-left: 4px solid #667eea; }
+
+        /* Checklist */
+        .checklist li { margin-bottom: 0.5rem; }
+        input[type="checkbox"] { width: auto; margin-right: 0.5rem; transform: scale(1.2); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { padding: 1rem; }
+            #darkToggle { top: 1rem; right: 1rem; }
+            main { margin: 1rem; gap: 1rem; }
+            nav { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 id="title">🏗️ Construction AI Helper</h1>
+        <p id="subtitle">Your AI assistant for construction tasks, safety, and calculations</p>
+        <select id="langSelect">
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+        </select>
+        <button id="darkToggle" title="Toggle Dark Mode">🌙</button>
+    </header>
+
+    <main>
+        <nav id="nav">
+            <ul>
+                <li><button data-section="material-calc" class="active">📏 Material Calculator</button></li>
+                <li><button data-section="safety-check">🛡️ Safety Checklist</button></li>
+                <li><button data-section="unit-convert">🔄 Unit Converter</button></li>
+                <li><button data-section="task-planner">📋 Task Planner</button></li>
+                <li><button data-section="cost-estimate">💰 Cost Estimator</button></li>
+                <li><button data-section="chat">💬 AI Chat</button></li>
+                <li><button data-section="build-guides">🔨 Build Guides</button></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <!-- Material Calculator -->
+            <section id="material-calc" class="section active">
+                <h2>📏 Material Calculator</h2>
+                <div class="form-group">
+                    <label>Slab Dimensions (Length x Width x Depth in feet):</label>
+                    <input type="number" id="slabL" placeholder="Length (ft)" step="0.1">
+                    <input type="number" id="slabW" placeholder="Width (ft)" step="0.1">
+                    <input type="number" id="slabD" placeholder="Depth (ft)" step="0.01">
+                </div>
+                <button onclick="calculateConcrete()">Calculate Concrete</button>
+                <div id="material-results" class="results"></div>
+            </section>
+
+            <!-- Safety Checklist -->
+            <section id="safety-check" class="section">
+                <h2>🛡️ Daily Safety Checklist</h2>
+                <ul id="safety-list" class="checklist"></ul>
+                <button onclick="saveChecklist()">Save Checklist</button>
+                <p id="safety-status"></p>
+            </section>
+
+            <!-- Unit Converter -->
+            <section id="unit-convert" class="section">
+                <h2>🔄 Unit Converter</h2>
+                <div class="form-group">
+                    <label>Value: <input type="number" id="conv-value" step="0.01" placeholder="1.0"></label>
+                    <select id="conv-from">
+                        <option>ft → m</option>
+                        <option>in → cm</option>
+                        <option>lb → kg</option>
+                        <option>cu yd → m³</option>
+                        <option>gal → L</option>
+                    </select>
+                </div>
+                <button onclick="convertUnits()">Convert</button>
+                <div id="conv-result" class="results"></div>
+            </section>
+
+            <!-- Task Planner -->
+            <section id="task-planner" class="section">
+                <h2>📋 Task Planner</h2>
+                <input type="text" id="new-task" placeholder="Add task (e.g., Pour foundation)">
+                <button onclick="addTask()">Add Task</button>
+                <ul id="task-list"></ul>
+                <button onclick="loadTasks()">Load Tasks</button>
+                <button onclick="startTimer()">Start Timer</button>
+                <div id="timer" style="font-size: 2rem; margin-top: 1rem;"></div>
+            </section>
+
+            <!-- Cost Estimator -->
+            <section id="cost-estimate" class="section">
+                <h2>💰 Cost Estimator</h2>
+                <div class="form-group">
+                    <label>Material Qty (cu yd): <input type="number" id="mat-qty" step="0.01"></label>
+                    <label>Material $/yd: <input type="number" id="mat-price" value="150"></label>
+                    <label>Labor Hours: <input type="number" id="labor-hours"></label>
+                    <label>Labor $/hr: <input type="number" id="labor-rate" value="50"></label>
+                </div>
+                <button onclick="estimateCost()">Estimate Total</button>
+                <div id="cost-results" class="results"></div>
+            </section>
+
+            <!-- AI Chat -->
+            <section id="chat" class="section">
+                <h2>💬 AI Chat</h2>
+                <div id="chat-messages" style="height: 300px; overflow-y: scroll; border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; background: white;"></div>
+                <input type="text" id="chat-input" placeholder="Ask: calc slab 10x10x0.5, safety check, build wall..." style="flex: 1;">
+                <button onclick="sendChat()">Send</button>
+                <small>Keywords: calc, safety, build [project], tasks, cost</small>
+            </section>
+
+            <!-- Build Guides -->
+            <section id="build-guides" class="section">
+                <h2>🔨 Build Guides & Material Lists</h2>
+                <div style="margin-bottom: 1rem;">
+                    <button onclick="showGuide('slab')">Concrete Slab</button>
+                    <button onclick="showGuide('wall')">Frame Wall</button>
+                    <button onclick="showGuide('foundation')">Foundation</button>
+                    <button onclick="showGuide('roof')">Roof Truss</button>
+                    <input type="text" id="custom-project" placeholder="Custom project name">
+                    <button onclick="showCustomProject()">Generate Blueprint</button>
+                </div>
+                <div id="guide-content">
+                    <p>Select a project above for step-by-step instructions and materials needed.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // i18n
+        const langs = {
+          en: {
+            title: '🏗️ Construction AI Helper',
+            subtitle: 'Your AI assistant for construction tasks, safety, and calculations',
+            'material-calc': '📏 Material Calculator',
+            'safety-check': '🛡️ Safety Checklist',
+            'unit-convert': '🔄 Unit Converter',
+            'task-planner': '📋 Task Planner',
+            'cost-estimate': '💰 Cost Estimator',
+            'chat': '💬 AI Chat',
+            'build-guides': '🔨 Build Guides',
+            // Add more...
+          },
+          es: {
+            title: '🏗️ Asistente AI de Construcción',
+            subtitle: 'Tu asistente AI para tareas de construcción, seguridad y cálculos',
+            'material-calc': '📏 Calculadora de Materiales',
+            'safety-check': '🛡️ Lista de Seguridad',
+            'unit-convert': '🔄 Convertidor de Unidades',
+            'task-planner': '📋 Planificador de Tareas',
+            'cost-estimate': '💰 Estimador de Costos',
+            'chat': '💬 Chat AI',
+            'build-guides': '🔨 Guías de Construcción',
+          }
+        };
+        let currentLang = 'en';
+        function setLang(lang) {
+          currentLang = lang;
+          document.querySelectorAll('[id]').forEach(el => {
+            if (langs[lang][el.id]) el.textContent = langs[lang][el.id];
+          });
+          localStorage.setItem('lang', lang);
+        }
+        document.getElementById('langSelect').onchange = (e) => setLang(e.target.value);
+        if (localStorage.getItem('lang')) setLang(localStorage.getItem('lang'));
+        // Super advanced features
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+            document.body.onclick = () => recognition.start(); // Voice on click
+        }
+        // Phase 1: Basic functionality
+        const data = {
+            checklist: JSON.parse(localStorage.getItem('construction-checklist')) || []
+        };
+
+        // Dark mode toggle
+        const darkToggle = document.getElementById('darkToggle');
+        darkToggle.onclick = () => {
+            document.body.classList.toggle('dark');
+            darkToggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+            localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+        };
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark');
+            darkToggle.textContent = '☀️';
+        }
+
+        // Nav switching
+        document.querySelectorAll('nav button').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+                document.getElementById(btn.dataset.section).classList.add('active');
+                btn.classList.add('active');
+            };
+        });
+
+        // Safety checklist init
+        const safetyItems = [
+            'Hard hat worn',
+            'Safety glasses',
+            'Gloves appropriate for task',
+            'Steel-toed boots',
+            'High-visibility vest',
+            'Site inspected for hazards',
+            'Ladders secured',
+            'PPE in good condition'
+        ];
+        const safetyList = document.getElementById('safety-list');
+        safetyList.innerHTML = safetyItems.map(item => 
+            `<li><input type="checkbox" id="${item.replace(/\s/g, '')}" ${data.checklist.includes(item) ? 'checked' : ''}> ${item}</li>`
+        ).join('');
+        document.getElementById('safety-status').textContent = `Completed: ${data.checklist.length}/8`;
+
+        // Save checklist
+        window.saveChecklist = () => {
+            data.checklist = safetyItems.filter((item, i) => document.querySelector(`#${item.replace(/\s/g, '')}`).checked);
+            localStorage.setItem('construction-checklist', JSON.stringify(data.checklist));
+            document.getElementById('safety-status').textContent = `Saved: ${data.checklist.length}/8`;
+        };
+
+        // Material calc (Phase 2 preview)
+        window.calculateConcrete = () => {
+            const L = parseFloat(document.getElementById('slabL').value) || 0;
+            const W = parseFloat(document.getElementById('slabW').value) || 0;
+            const D = parseFloat(document.getElementById('slabD').value) || 0;
+            const volumeCuYd = (L * W * D) / 27;
+            const tons = volumeCuYd * 1.4; // Approx density
+            const cost = volumeCuYd * 150; // $150/cu yd avg
+            document.getElementById('material-results').innerHTML = `
+                <strong>Results:</strong><br>
+                Volume: ${volumeCuYd.toFixed(2)} cubic yards<br>
+                Weight: ${tons.toFixed(1)} tons<br>
+                Est. Cost: $${cost.toFixed(0)}
+            `;
+        };
+
+        // Build guides data
+        const buildGuides = {
+            slab: {
+                title: 'How to Build a Concrete Slab',
+                steps: [
+                    '1. Mark and excavate area to depth.',
+                    '2. Excavate to depth +4" gravel.',
+                    '3. Level & compact gravel base.',
+                    '4. Set forms (2x4, staked).',
+                    '5. Place rebar (#4@18"OC, chairs).',
+                    '6. Pour/mix concrete (4000psi).',
+                    '7. Screed, trowel, edge, control joints.',
+                    '8. Cure (wet cover 7 days).'
+                ],
+                materials: `Concrete: calc cu yd\\nGravel: ${((L*W)/27*0.33).toFixed(1)} yd³ (4")\\nRebar: ${(L*W/4).toFixed(0)} #4 bars\\nForms: ${2*(L+W)} LF 2x4`,
+                tools: 'Shovel, tamper, mixer, bull float, edger, groover, wheelbarrow.',
+                safety: 'PPE, back brace, avoid overexertion.'
+            },
+            wall: {
+                title: 'How to Frame a Stud Wall',
+                steps: [
+                    '1. Cut plates (length +2 studs).',
+                    '2. Mark 16" OC for studs.',
+                    '3. Cut studs (height -3").',
+                    '4. Toe-nail assembly flat.',
+                    '5. Raise, plumb, brace.',
+                    '6. Secure top/bottom plates.',
+                    '7. Double headers for openings.',
+                    '8. Sheath with plywood/OSB.'
+                ],
+                materials: '2x4: ${(length/16+1)*2 +2} pcs\\n16d nails: 10lbs\\nPlywood: sq ft /32 sheets.',
+                tools: 'Circular saw, speed square, framing square, nail gun, level 4ft.',
+                safety: 'Fall protection, gloves, eye/ear.'
+            },
+            // Add more: foundation, roof truss etc.
+            foundation: {
+                title: 'Simple Foundation',
+                steps: ['1. Dig trenches.', '2. Form/ rebar.', '3. Pour concrete.', '4. Cure.'],
+                materials: 'Concrete calc, rebar grid.',
+                tools: 'Post hole digger, level.',
+                safety: 'Trench collapse prevention.'
+            }
+        };
+
+        window.showGuide = (type) => {
+            const guide = buildGuides[type];
+            document.getElementById('guide-content').innerHTML = `
+                <h3>${guide.title}</h3>
+                <h4>Blueprint:</h4>
+                <pre style="background: #f0f0f0; padding: 1rem; border-radius: 5px; font-family: monospace;">${guide.blueprint || 'Basic outline - customize with dims'}</pre>
+                <h4>Steps:</h4>
+                <ol>${guide.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+                <h4>Materials/Tools:</h4>
+                <p>${guide.materials} | ${guide.tools}</p>
+                <p><em>${guide.safety || ''}</em></p>
+            `;
+        };
+
+        window.showCustomProject = () => {
+            const project = document.getElementById('custom-project').value || 'custom';
+            addMessage('AI', `Blueprint for ${project}:`);
+            addMessage('AI', `
+Simple ${project.toUpperCase()} Blueprint (ASCII):
++-------------------+
+|                   |
+|  [Your dims here] |
+|                   |
++-------------------+
+Steps auto-generated based on type.
+            `);
+        };
+
+        // Task Planner
+        let tasks = JSON.parse(localStorage.getItem('construction-tasks')) || [];
+        let timerInterval;
+        let time = 0;
+
+        function renderTasks() {
+            document.getElementById('task-list').innerHTML = tasks.map((task, i) => `<li>${task} <button onclick="deleteTask(${i})">Delete</button></li>`).join('');
+        }
+
+        window.addTask = () => {
+            const newT = document.getElementById('new-task').value;
+            if (newT) {
+                tasks.push(newT);
+                localStorage.setItem('construction-tasks', JSON.stringify(tasks));
+                renderTasks();
+                document.getElementById('new-task').value = '';
+            }
+        };
+
+        window.deleteTask = (i) => {
+            tasks.splice(i, 1);
+            localStorage.setItem('construction-tasks', JSON.stringify(tasks));
+            renderTasks();
+        };
+
+        window.loadTasks = () => renderTasks();
+
+        window.startTimer = () => {
+            if (timerInterval) clearInterval(timerInterval);
+            time = 0;
+            timerInterval = setInterval(() => {
+                time++;
+                document.getElementById('timer').textContent = new Date(time * 1000).toISOString().substr(11, 8);
+            }, 1000);
+        };
+
+        // Cost Estimator
+        window.estimateCost = () => {
+            const matQty = parseFloat(document.getElementById('mat-qty').value) || 0;
+            const matPrice = parseFloat(document.getElementById('mat-price').value) || 0;
+            const laborH = parseFloat(document.getElementById('labor-hours').value) || 0;
+            const laborR = parseFloat(document.getElementById('labor-rate').value) || 0;
+            const matTotal = matQty * matPrice;
+            const laborTotal = laborH * laborR;
+            const grand = matTotal + laborTotal;
+            document.getElementById('cost-results').innerHTML = `
+                <strong>Material: $${matTotal.toFixed(0)}</strong><br>
+                <strong>Labor: $${laborTotal.toFixed(0)}</strong><br>
+                <strong>Total: $${grand.toFixed(0)}</strong>
+            `;
+        };
+
+        renderTasks();
+
+        // AI Chat
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+
+        window.sendChat = () => {
+            const msg = chatInput.value.trim().toLowerCase();
+            if (!msg) return;
+            addMessage('You', msg);
+            chatInput.value = '';
+
+            // Simple AI parse
+            if (msg.includes('calc') || msg.includes('slab')) {
+                addMessage('AI', 'Use Material Calculator tab for slabs. Or say dimensions e.g. "10x10x0.5".');
+            } else if (msg.includes('safety')) {
+                addMessage('AI', 'Go to Safety Checklist – check PPE daily!');
+            } else if (msg.includes('build') && msg.includes('slab')) {
+                document.querySelector('button[data-section="build-guides"]').click();
+                addMessage('AI', 'Switched to Build Guides – click Concrete Slab!');
+            } else if (msg.includes('build') && msg.includes('wall')) {
+                document.querySelector('button[data-section="build-guides"]').click();
+                addMessage('AI', 'Switched to Build Guides – click Frame Wall!');
+            } else if (msg.includes('tasks')) {
+                document.querySelector('button[data-section="task-planner"]').click();
+                addMessage('AI', 'Opened Task Planner – add your jobs!');
+            } else if (msg.includes('cost') || msg.includes('money')) {
+                document.querySelector('button[data-section="cost-estimate"]').click();
+                addMessage('AI', 'Cost Estimator open – enter qty/rates!');
+            } else {
+                addMessage('AI', 'Try: "calc slab", "safety", "build wall", "tasks", "cost".');
+            }
+        };
+
+        function addMessage(sender, text) {
+            const div = document.createElement('div');
+            div.innerHTML = `<strong>${sender}:</strong> ${text}`;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        window.convertUnits = () => {
+            const value = parseFloat(document.getElementById('conv-value').value) || 0;
+            const from = document.getElementById('conv-from').value;
+            let result = value, unit = '';
+            const factors = {
+                'ft → m': 0.3048,
+                'in → cm': 2.54,
+                'lb → kg': 0.453592,
+                'cu yd → m³': 0.764555,
+                'gal → L': 3.78541
+            };
+            result *= factors[from];
+            document.getElementById('conv-result').innerHTML = `<strong>${value} → ${result.toFixed(4)} ${from.split(' → ')[1]}</strong>`;
+        };
+
+        chatInput.onkeypress = (e) => { if (e.key === 'Enter') sendChat(); };
+
+        console.log('Construction AI complete!');
+    </script>
+</body>
+</html>

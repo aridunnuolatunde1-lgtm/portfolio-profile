@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="6ugciTpktL8wdDreY42PVnR1Ed7UGad244invpXcsrg" />
+    <title>Aridunnu | Software Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Enhanced Portfolio Styles */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding: 4rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+        }
+        
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-content .tagline {
+            font-size: 1.5rem;
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+        
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #334155;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .code-block .keyword {
+            color: #c084fc;
+        }
+        
+        .code-block .string {
+            color: #34d399;
+        }
+        
+        .code-block .function {
+            color: #60a5fa;
+        }
+        
+        .code-block .comment {
+            color: #64748b;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-secondary {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: transparent;
+            color: #e2e8f0;
+            text-decoration: none;
+            border-radius: 8px;
+            border: 2px solid #334155;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Skills Preview */
+        .skills-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        
+        .skill-badge {
+            background: rgba(59, 130, 246, 0.1);
+            color: #60a5fa;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .project-card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+        
+        .project-card h3 {
+            color: #f1f5f9;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .project-tag {
+            background: rgba(139, 92, 246, 0.2);
+            color: #a78bfa;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        /* Interactive Section Enhanced */
+        .interactive-section {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 3rem;
+            border: 1px solid #334155;
+            text-align: center;
+        }
+        
+        .interactive-section h2 {
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        
+        .interactive-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .interactive-item {
+            padding: 1.5rem;
+            background: #0f172a;
+            border-radius: 12px;
+        }
+        
+        .interactive-item h3 {
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+        }
+        
+        .interactive-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        
+        /* Section titles */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #f1f5f9;
+        }
+        
+        .section-subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+            margin: 4rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="intro">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1>Aridunnu</h1>
+                    <p class="tagline">I build things that work and scale.</p>
+                    <p>
+                        Most people see code as a set of instructions; I see it as a tool for solving human problems. 
+                        As a software developer, I specialize in the "messy" parts of development—optimizing slow 
+                        systems and building intuitive interfaces from scratch.
+                    </p>
+                    <p>
+                        I'm a 13-year-old Software Developer driven by the challenge of making software 
+                        that is as efficient as it is elegant.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="about.html" class="btn-primary">Learn More About Me</a>
+                        <a href="app.html" class="btn-secondary">View Projects</a>
+                    </div>
+                    <div class="skills-preview">
+                        <span class="skill-badge">Python</span>
+                        <span class="skill-badge">JavaScript</span>
+                        <span class="skill-badge">Java</span>
+                        <span class="skill-badge">React</span>
+                        <span class="skill-badge">Django</span>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="code-block">
+                        <span class="comment">// Welcome to my portfolio</span><br><br>
+                        <span class="keyword">const</span> developer = {<br>
+                        &nbsp;&nbsp;name: <span class="string">"Aridunnu"</span>,<br>
+                        &nbsp;&nbsp;age: <span class="string">13</span>,<br>
+                        &nbsp;&nbsp;skills: [<span class="string">"Python"</span>, <span class="string">"JS"</span>],<br>
+                        &nbsp;&nbsp;passion: <span class="string">"building"</span><br>
+                        };<br><br>
+                        <span class="function">developer</span>.<span class="function">create</span>(<span class="string">"great software"</span>);
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Featured Projects -->
+        <section class="about">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Some of the projects I've worked on</p>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>🌐 Web Applications</h3>
+                    <p>Full-stack web apps built with Django, Flask, and modern JavaScript frameworks.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Django</span>
+                        <span class="project-tag">Flask</span>
+                        <span class="project-tag">Node.js</span>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3>🎮 Games</h3>
+                    <p>Interactive games and Python-based experiences with engaging gameplay.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">HTML5</span>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3>🧠 AI Projects</h3>
+                    <p>Machine learning models and intelligent automation systems.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">ML</span>
+                        <span class="project-tag">APIs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About This Site -->
+        <section class="about">
+            <h2>About This Site</h2>
+            <p>
+                This portfolio showcases my journey across multiple programming languages including 
+                Python, JavaScript, and Java, as well as web technologies like HTML/CSS, Django, and Flask.
+            </p>
+        </section>
+
+        <!-- Interactive Section -->
+        <section class="interactive-section">
+            <h2>Let's Connect</h2>
+            <p>I'm a Full stack Developer working to become one of the best in the world.</p>
+            
+            <div class="interactive-content">
+                <div class="interactive-item">
+                    <h3>📧 Email</h3>
+                    <p>Get in touch for collaborations</p>
+                </div>
+                <div class="interactive-item">
+                    <h3>📱 Phone</h3>
+                    <p>+44 7586 061095</p>
+                </div>
+                <div class="interactive-item">
+                    <h3>💻 Projects</h3>
+                    <p>View my work</p>
+                </div>
+            </div>
+            
+            <div class="interactive-buttons">
+                <button id="color-change-btn" class="btn-primary">Change Theme</button>
+                <button onclick="window.location.href='about.html';" class="btn-secondary">About Me</button>
+                <a href="about.html" class="btn-secondary">🎮 Play Games</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
